@@ -10,8 +10,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.loading.FMLPaths;
 
 public final class BloomConfig {
 	public static final int MAX_BLUR_PASSES = 3;
@@ -27,8 +27,8 @@ public final class BloomConfig {
 	public static final double MAX_SOURCE_STRENGTH = 500.0;
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("shine.json");
-	private static final Path LEGACY_CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("bloom.json");
+	private static final Path CONFIG_PATH = FMLPaths.CONFIGDIR.get().resolve("shine.json");
+	private static final Path LEGACY_CONFIG_PATH = FMLPaths.CONFIGDIR.get().resolve("bloom.json");
 
 	private static Data data = Data.defaults();
 
@@ -114,7 +114,7 @@ public final class BloomConfig {
 				}
 
 				try {
-					Identifier.parse(entry.getKey());
+					ResourceLocation.parse(entry.getKey());
 				} catch (Exception ignored) {
 					continue;
 				}
@@ -176,9 +176,6 @@ public final class BloomConfig {
 			defaults.put("minecraft:crimson_fungus", 75.0);
 			defaults.put("minecraft:nether_wart", 50.0);
 			defaults.put("minecraft:crying_obsidian", 75.0);
-			defaults.put("minecraft:closed_eyeblossom", 50.0);
-			defaults.put("minecraft:open_eyeblossom", 50.0);
-			defaults.put("minecraft:resin_clump", 150.0);
 			defaults.put("minecraft:chorus_flower", 150.0);
 			defaults.put("minecraft:powder_snow", 25.0);
 			defaults.put("minecraft:snow", 25.0);

@@ -1,24 +1,18 @@
-#version 330
+#version 150
 
 uniform sampler2D DepthSampler;
 uniform sampler2D SourceSampler;
 
-layout(std140) uniform SamplerInfo {
-    vec2 OutSize;
-    vec2 DepthSize;
-    vec2 SourceSize;
-};
+uniform float Threshold;
+uniform float HighlightClamp;
+uniform float SoftKnee;
+uniform float MaxDistance;
+uniform float NearPlane;
+uniform float FarPlane;
+uniform float SourceStrengthScale;
+uniform float DistanceFadeRange;
 
-layout(std140) uniform BloomExtractConfig {
-    float Threshold;
-    float HighlightClamp;
-    float SoftKnee;
-    float MaxDistance;
-    float NearPlane;
-    float FarPlane;
-    float SourceStrengthScale;
-    float DistanceFadeRange;
-};
+in vec2 texCoord;
 
 out vec4 fragColor;
 
@@ -29,7 +23,7 @@ float linearize_depth(float depth) {
 }
 
 void main() {
-    vec2 uv = gl_FragCoord.xy / OutSize;
+    vec2 uv = texCoord;
     float depth = texture(DepthSampler, uv).r;
     if (depth >= 0.9999) {
         fragColor = vec4(0.0);

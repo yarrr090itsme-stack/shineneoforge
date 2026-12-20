@@ -2,10 +2,10 @@ package com.bloom.client.compat;
 
 import com.bloom.BloomMod;
 import java.lang.reflect.Method;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.ModList;
 
 public final class IrisCompat {
-	private static final boolean IRIS_LOADED = FabricLoader.getInstance().isModLoaded("iris");
+	private static Boolean irisLoaded;
 	private static final String ACTIVE_MESSAGE = "Shine bloom disabled: Iris shader pack is active.";
 	private static final String INSTALLED_MESSAGE = "Shine bloom disabled: Iris is installed but shader-pack state could not be verified safely.";
 
@@ -21,7 +21,10 @@ public final class IrisCompat {
 
 	public static boolean shouldDisableBloom() {
 		disableMessage = null;
-		if (!IRIS_LOADED) {
+		if (irisLoaded == null) {
+			irisLoaded = ModList.get() != null && ModList.get().isLoaded("iris");
+		}
+		if (!irisLoaded) {
 			return false;
 		}
 

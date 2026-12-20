@@ -1,6 +1,5 @@
-#version 330
+#version 150
 
-uniform sampler2D MainSampler;
 uniform sampler2D HalfSampler;
 uniform sampler2D QuarterSampler;
 uniform sampler2D EighthSampler;
@@ -9,39 +8,26 @@ uniform sampler2D ThirtysecondSampler;
 uniform sampler2D SixtyfourthSampler;
 uniform sampler2D DepthSampler;
 
-layout(std140) uniform SamplerInfo {
-    vec2 OutSize;
-    vec2 MainSize;
-    vec2 HalfSize;
-    vec2 QuarterSize;
-    vec2 EighthSize;
-    vec2 SixteenthSize;
-    vec2 ThirtysecondSize;
-    vec2 SixtyfourthSize;
-    vec2 DepthSize;
-};
+uniform vec2 HalfSize;
+uniform vec2 QuarterSize;
+uniform vec2 EighthSize;
+uniform vec2 SixteenthSize;
+uniform vec2 ThirtysecondSize;
+uniform vec2 SixtyfourthSize;
 
-layout(std140) uniform BloomCompositeConfig {
-    float Strength;
-};
+uniform float Strength;
+uniform float Weight0;
+uniform float Weight1;
+uniform float Weight2;
+uniform float Weight3;
+uniform float Weight4;
+uniform float Weight5;
+uniform float MaxDistance;
+uniform float NearPlane;
+uniform float FarPlane;
+uniform float DistanceFadeRange;
 
-layout(std140) uniform BloomCompositeWeights {
-    float Weight0;
-    float Weight1;
-    float Weight2;
-    float Weight3;
-    float Weight4;
-    float Weight5;
-    float WeightPad0;
-    float WeightPad1;
-};
-
-layout(std140) uniform BloomCompositeDistanceConfig {
-    float MaxDistance;
-    float NearPlane;
-    float FarPlane;
-    float DistanceFadeRange;
-};
+in vec2 texCoord;
 
 out vec4 fragColor;
 
@@ -56,12 +42,12 @@ vec3 centered_sample(sampler2D sampler, vec2 uv, vec2 levelSize) {
     return (texture(sampler, uv - halfTexelX).rgb + texture(sampler, uv + halfTexelX).rgb) * 0.5;
 }
 
+// Drawn with additive blending (dst + src, destination alpha kept), so only the bloom contribution is output.
 void main() {
-    vec2 uv = gl_FragCoord.xy / OutSize;
-    vec4 sceneColor = texture(MainSampler, uv);
+    vec2 uv = texCoord;
     float depth = texture(DepthSampler, uv).r;
     if (depth >= 0.9999) {
-        fragColor = sceneColor;
+        fragColor = vec4(0.0);
         return;
     }
 
@@ -74,5 +60,5 @@ void main() {
     bloomColor += centered_sample(ThirtysecondSampler, uv, ThirtysecondSize) * Weight4;
     bloomColor += centered_sample(SixtyfourthSampler, uv, SixtyfourthSize) * Weight5;
     bloomColor *= Strength * distanceMask;
-    fragColor = vec4(sceneColor.rgb + bloomColor, sceneColor.a);
+    fragColor = vec4(bloomColor, 0.0);
 }

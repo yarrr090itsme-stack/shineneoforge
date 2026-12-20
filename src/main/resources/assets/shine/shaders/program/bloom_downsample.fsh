@@ -1,11 +1,11 @@
-#version 330
+#version 150
 
 uniform sampler2D InSampler;
 
-layout(std140) uniform SamplerInfo {
-    vec2 OutSize;
-    vec2 InSize;
-};
+uniform vec2 OutSize;
+uniform vec2 InSize;
+
+in vec2 texCoord;
 
 out vec4 fragColor;
 
@@ -19,7 +19,7 @@ vec4 four_k(vec3 texel, vec2 uv) {
 }
 
 void main() {
-    vec2 uv = gl_FragCoord.xy / OutSize;
+    vec2 uv = texCoord;
     vec3 texelIn = vec3(1.0, -1.0, 0.0) / InSize.xyx;
     vec3 texelOut = vec3(1.0, -1.0, 0.0) / OutSize.xyx;
 

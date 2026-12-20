@@ -31,6 +31,23 @@ ___
 
 
 ___
+# NeoForge 1.21.1 port
+
+This branch is a port of Shine 1.0.0 (source as published under the PolyForm Shield License 1.0.0) to **NeoForge 1.21.1**.
+
+- Requires NeoForge 21.1+ and [YetAnotherConfigLib](https://modrinth.com/mod/yacl) 3.6+ for NeoForge 1.21.1.
+- Optional: Sodium 0.8.x for NeoForge 1.21.1.
+- Config screen: Mods → Shine → Config. Toggle bloom with `B`.
+
+Build with Java 21:
+
+```
+./gradlew build
+```
+
+The jar is written to `build/libs/`. To try it with Sodium in the dev client, put the Sodium jar into `run/mods/` and run `./gradlew runClient`.
+
+___
 # **Incompatible mods**
 
 <details>

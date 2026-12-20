@@ -1,14 +1,19 @@
 package com.bloom;
 
-import net.fabricmc.api.ModInitializer;
+import com.bloom.client.BloomClient;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class BloomMod implements ModInitializer {
+@Mod(value = BloomMod.MOD_ID, dist = Dist.CLIENT)
+public class BloomMod {
 	public static final String MOD_ID = "shine";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
+	public BloomMod(IEventBus modEventBus, ModContainer modContainer) {
+		BloomClient.init(modEventBus, modContainer);
 	}
 }

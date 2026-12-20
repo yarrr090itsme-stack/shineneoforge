@@ -1,17 +1,19 @@
 package com.bloom.mixin;
 
-import net.fabricmc.loader.api.FabricLoader;
 import java.util.List;
 import java.util.Set;
+import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 public final class BloomMixinPlugin implements IMixinConfigPlugin {
-	private static final boolean SODIUM_LOADED = FabricLoader.getInstance().isModLoaded("sodium");
+	private boolean sodiumLoaded;
 
 	@Override
 	public void onLoad(String mixinPackage) {
+		LoadingModList modList = LoadingModList.get();
+		this.sodiumLoaded = modList != null && modList.getModFileById("sodium") != null;
 	}
 
 	@Override
@@ -22,7 +24,11 @@ public final class BloomMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 		if (mixinClassName.contains(".sodium.")) {
-			return SODIUM_LOADED;
+			return this.sodiumLoaded;
+		}
+		if (mixinClassName.endsWith(".vanilla.LevelRendererSectionLayerMixin")) {
+			// Sodium replaces vanilla section rendering; its own mixins capture the bloom source instead.
+			return !this.sodiumLoaded;
 		}
 		return true;
 	}
@@ -43,5 +49,4 @@ public final class BloomMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
 	}
-
 }
